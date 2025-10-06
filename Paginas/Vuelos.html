@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3f37c9;
+            --accent-color: #4cc9f0;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fb;
+            color: var(--dark-color);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(67, 97, 238, 0.8), rgba(63, 55, 201, 0.9)), url('https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            position: relative;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 20px;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            font-weight: 600;
+        }
+        
+        .ticket-status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .status-open {
+            background-color: #e7f5ff;
+            color: #228be6;
+        }
+        
+        .status-in-progress {
+            background-color: #fff3bf;
+            color: #f59f00;
+        }
+        
+        .status-resolved {
+            background-color: #d3f9d8;
+            color: #40c057;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background-color: rgba(67, 97, 238, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .contact-info {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+        
+        .faq-item {
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+        }
+        
+        .team-member {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .team-member img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 5px solid #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-ticket-alt me-2"></i>TicketSystem</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/index.html">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./Contactos.html">Sobre Nosotros</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="./historia.html">Historia</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-outline-light ms-2" href="#crear-ticket">Crear Ticket</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="inicio">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h1 class="display-4 fw-bold mb-4">Sistema de Gestión de Tickets</h1>
+                    <p class="lead mb-4">La solución más eficiente para gestionar y resolver todas sus consultas de soporte técnico en un solo lugar.</p>
+                    <a href="#crear-ticket" class="btn btn-light btn-lg px-4 py-2">Crear Nuevo Ticket</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="py-5" id="sobre-nosotros">
+        <div class="container">
+            <h2 class="section-title">Sobre Nosotros</h2>
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h3 class="mb-4">Nuestra Misión</h3>
+                    <p class="mb-4">En TicketSystem, nos dedicamos a proporcionar soluciones de soporte técnico eficientes y de alta calidad para empresas de todos los tamaños. Nuestro objetivo es simplificar la gestión de tickets y mejorar la experiencia del cliente.</p>
+                    <p>Con más de 10 años de experiencia en el sector, hemos desarrollado un sistema robusto que permite a nuestros clientes gestionar sus solicitudes de soporte de manera organizada y efectiva.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" class="img-fluid rounded" alt="Nuestro equipo">
+                </div>
+            </div>
+            
+            <h3 class="text-center mb-5">Nuestro Equipo</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="team-member">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Miembro del equipo">
+                        <h5>Carlos Rodríguez</h5>
+                        <p class="text-muted">CEO & Fundador</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-member">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Miembro del equipo">
+                        <h5>María González</h5>
+                        <p class="text-muted">Directora de Soporte</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="team-member">
+                        <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Miembro del equipo">
+                        <h5>Javier López</h5>
+                        <p class="text-muted">Desarrollador Principal</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tickets Section -->
+    <section class="py-5 bg-light" id="tickets">
+        <div class="container">
+            <h2 class="section-title">Tickets Recientes</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span>Ticket #001</span>
+                            <span class="ticket-status status-open">Abierto</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Problema con el servidor</h5>
+                            <p class="card-text">El servidor principal no responde desde las 10:00 AM. Se necesita atención inmediata.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Creado: 15/06/2023</small>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span>Ticket #002</span>
+                            <span class="ticket-status status-in-progress">En Progreso</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Error en la aplicación móvil</h5>
+                            <p class="card-text">La aplicación móvil se cierra inesperadamente al intentar acceder al perfil de usuario.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Creado: 14/06/2023</small>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span>Ticket #003</span>
+                            <span class="ticket-status status-resolved">Resuelto</span>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Solicitud de nueva funcionalidad</h5>
+                            <p class="card-text">Se requiere agregar la opción de exportar reportes en formato PDF.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">Creado: 10/06/2023</small>
+                                <a href="#" class="btn btn-sm btn-outline-primary">Ver Detalles</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <a href="#" class="btn btn-primary">Ver Todos los Tickets</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Ticket Section -->
+    <section class="py-5" id="crear-ticket">
+        <div class="container">
+            <h2 class="section-title">Crear Nuevo Ticket</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body p-4">
+                            <form id="ticketForm">
+                                <div class="mb-3">
+                                    <label for="ticketSubject" class="form-label">Asunto</label>
+                                    <input type="text" class="form-control" id="ticketSubject" placeholder="Ingrese el asunto del ticket" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="ticketCategory" class="form-label">Categoría</label>
+                                    <select class="form-select" id="ticketCategory" required>
+                                        <option value="" selected disabled>Seleccione una categoría</option>
+                                        <option value="technical">Problema Técnico</option>
+                                        <option value="billing">Facturación</option>
+                                        <option value="feature">Solicitud de Funcionalidad</option>
+                                        <option value="other">Otro</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="ticketPriority" class="form-label">Prioridad</label>
+                                    <select class="form-select" id="ticketPriority" required>
+                                        <option value="" selected disabled>Seleccione la prioridad</option>
+                                        <option value="low">Baja</option>
+                                        <option value="medium">Media</option>
+                                        <option value="high">Alta</option>
+                                        <option value="urgent">Urgente</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="ticketDescription" class="form-label">Descripción</label>
+                                    <textarea class="form-control" id="ticketDescription" rows="5" placeholder="Describa el problema o solicitud en detalle" required></textarea>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="ticketAttachment" class="form-label">Adjuntar Archivo (Opcional)</label>
+                                    <input class="form-control" type="file" id="ticketAttachment">
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary">Enviar Ticket</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Help Section -->
+    <section class="py-5 bg-light" id="ayuda">
+        <div class="container">
+            <h2 class="section-title">Ayuda</h2>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h4 class="mb-4">Preguntas Frecuentes</h4>
+                    <div class="faq-item">
+                        <h5>¿Cómo crear un nuevo ticket?</h5>
+                        <p>Para crear un nuevo ticket, diríjase a la sección "Crear Ticket" en nuestra página web, complete el formulario con todos los detalles necesarios y haga clic en "Enviar Ticket".</p>
+                    </div>
+                    <div class="faq-item">
+                        <h5>¿Cuánto tiempo tarda en responderse un ticket?</h5>
+                        <p>El tiempo de respuesta varía según la prioridad del ticket. Los tickets urgentes suelen recibir respuesta en menos de 1 hora, mientras que los de prioridad baja pueden tardar hasta 24 horas.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h5>¿Puedo adjuntar archivos a mis tickets?</h5>
+                        <p>Sí, nuestro sistema permite adjuntar archivos de hasta 10MB. Formatos aceptados: PDF, JPG, PNG, DOC, DOCX.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h5>¿Cómo puedo ver el estado de mis tickets?</h5>
+                        <p>Puede ver el estado de todos sus tickets en la sección "Tickets Recientes" de nuestra página web. Allí encontrará una lista con todos sus tickets y su estado actual.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h4 class="mb-4">Recursos Adicionales</h4>
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5><i class="fas fa-book me-2 text-primary"></i>Documentación</h5>
+                            <p class="mb-0">Acceda a nuestra documentación completa para conocer todas las funcionalidades del sistema.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary mt-2">Ver Documentación</a>
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h5><i class="fas fa-video me-2 text-primary"></i>Tutoriales en Video</h5>
+                            <p class="mb-0">Aprenda a usar nuestro sistema con nuestros tutoriales en video paso a paso.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary mt-2">Ver Tutoriales</a>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5><i class="fas fa-comments me-2 text-primary"></i>Comunidad</h5>
+                            <p class="mb-0">Únase a nuestra comunidad para compartir experiencias y resolver dudas con otros usuarios.</p>
+                            <a href="#" class="btn btn-sm btn-outline-primary mt-2">Unirse a la Comunidad</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="mb-3">TicketSystem</h5>
+                    <p>La solución más eficiente para la gestión de tickets de soporte técnico.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-2 mb-4">
+                    <h5 class="mb-3">Enlaces Rápidos</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#inicio" class="text-light text-decoration-none">Inicio</a></li>
+                        <li><a href="#sobre-nosotros" class="text-light text-decoration-none">Sobre Nosotros</a></li>
+                        <li><a href="#ayuda" class="text-light text-decoration-none">Ayuda</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="mb-3">Servicios</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-light text-decoration-none">Soporte Técnico</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Consultoría</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Desarrollo Personalizado</a></li>
+                        <li><a href="#" class="text-light text-decoration-none">Capacitación</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5 class="mb-3">Suscríbete a nuestro boletín</h5>
+                    <form>
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Tu correo electrónico">
+                            <button class="btn btn-primary" type="button">Suscribirse</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="text-center">
+                <p class="mb-0">&copy; 2023 TicketSystem. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script>
+        // Form submission handling
+        document.getElementById('ticketForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Ticket creado exitosamente! Nos pondremos en contacto contigo pronto.');
+            this.reset();
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Update active nav link on scroll
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === #${current}) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+
+
+</body>
+</html>
